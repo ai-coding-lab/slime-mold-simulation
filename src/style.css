@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0f;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+    min-height: 100vh;
+}
+
+#canvas {
+    background: #000;
+    border-radius: 8px;
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #888;
+    font-family: monospace;
+}
+
+.controls {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.control-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 50px;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-row label {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.control-row span {
+    font-size: 12px;
+    color: #888;
+    text-align: right;
+    font-family: monospace;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #7c3aed;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #7c3aed;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+select, button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+select {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+button {
+    background: #7c3aed;
+    color: white;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #6d28d9;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#reset {
+    background: #dc2626;
+}
+
+#reset:hover {
+    background: #b91c1c;
+}
+
+/* Responsive for 9:16 vertical screens */
+@media (max-aspect-ratio: 9/16) {
+    .container {
+        padding: 5px;
+    }
+
+    #canvas {
+        max-height: 55vh;
+    }
+
+    .controls {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .control-row {
+        grid-template-columns: 80px 1fr 40px;
+        gap: 5px;
+    }
+
+    .control-row label {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 400px) {
+    .control-row {
+        grid-template-columns: 70px 1fr 35px;
+    }
+
+    .control-row label,
+    .control-row span {
+        font-size: 10px;
+    }
+
+    select, button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
